@@ -116,7 +116,7 @@ function Index() {
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
-          <a href="#topo"><img src={logo.url} alt="Novaimagem Studio" className="h-11 w-auto md:h-12 mix-blend-multiply" /></a>
+          <a href="#topo"><img src={logo.url} alt="Novaimagem Studio" className="h-11 w-auto md:h-12" /></a>
           <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
             {nav.map(([l, h]) => <a key={h} href={h} className="text-muted-foreground hover:text-foreground">{l}</a>)}
             <a href={wa()} target="_blank" rel="noreferrer" className={`${btn} bg-brand py-2.5 text-primary-foreground shadow-glow`}>Pedir orçamento</a>
