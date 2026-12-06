@@ -4,7 +4,7 @@ import {
   Camera, History, Globe, Clapperboard, Sparkles, Megaphone, Check, MessageCircle,
   Mail, MapPin, Star, ArrowRight, Menu, X,
 } from "lucide-react";
-import logo from "@/assets/logo-novaimagem.png.asset.json";
+import logo from "@/assets/logo-novaimagem-3d.png.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import food from "@/assets/food.jpg.asset.json";
 import cafe from "@/assets/cafe.jpg.asset.json";
@@ -116,7 +116,9 @@ function Index() {
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
-          <a href="#topo"><img src={logo.url} alt="Novaimagem Studio" className="h-11 w-auto md:h-12" /></a>
+          <a href="#topo" className="block overflow-hidden rounded-xl shadow-sm ring-1 ring-black/10">
+            <img src={logo.url} alt="Novaimagem Studio" className="h-9 w-auto md:h-10" />
+          </a>
           <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
             {nav.map(([l, h]) => <a key={h} href={h} className="text-muted-foreground hover:text-foreground">{l}</a>)}
             <a href={wa()} target="_blank" rel="noreferrer" className={`${btn} bg-brand py-2.5 text-primary-foreground shadow-glow`}>Pedir orçamento</a>
@@ -339,7 +341,9 @@ function Index() {
 
       <footer className="border-t border-border py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm text-muted-foreground md:flex-row">
-          <img src={logo.url} alt="Novaimagem Studio" loading="lazy" className="h-10 w-auto" />
+          <span className="block overflow-hidden rounded-xl ring-1 ring-black/10">
+            <img src={logo.url} alt="Novaimagem Studio" loading="lazy" className="h-9 w-auto" />
+          </span>
           <p>© 2026 Novaimagem Studio · Almancil, Algarve, Portugal</p>
         </div>
       </footer>
