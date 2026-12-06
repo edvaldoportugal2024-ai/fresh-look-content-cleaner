@@ -9,6 +9,7 @@ import hero from "@/assets/hero.jpg.asset.json";
 import food from "@/assets/food.jpg.asset.json";
 import cafe from "@/assets/cafe.jpg.asset.json";
 import barber from "@/assets/barber.jpg.asset.json";
+import backdrop from "@/assets/fundo-tecnologico-laranja.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -113,10 +114,13 @@ function Index() {
   const btn = "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition";
 
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
+    <div className="site-shell min-h-screen font-sans text-foreground">
+      <div className="site-backdrop" aria-hidden="true">
+        <img src={backdrop.url} alt="" />
+      </div>
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-navigation">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
-          <a href="#topo" className="block overflow-hidden rounded-xl shadow-sm ring-1 ring-black/10">
+          <a href="#topo" className="block overflow-hidden rounded-xl">
             <img src={logo.url} alt="Novaimagem Studio" className="h-9 w-auto md:h-10" />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
@@ -339,9 +343,9 @@ function Index() {
         </section>
       </main>
 
-      <footer className="border-t border-border py-10">
+      <footer className="border-t border-border bg-navigation py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm text-muted-foreground md:flex-row">
-          <span className="block overflow-hidden rounded-xl ring-1 ring-black/10">
+          <span className="block overflow-hidden rounded-xl">
             <img src={logo.url} alt="Novaimagem Studio" loading="lazy" className="h-9 w-auto" />
           </span>
           <p>© 2026 Novaimagem Studio · Almancil, Algarve, Portugal</p>

@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Landing page is a single route (src/routes/index.tsx); contact form opens WhatsApp, no stored data. Why: owner wanted simple lead flow without backend.
+- Keep the decorative page backdrop in a fixed, noninteractive layer and theme all surfaces through global semantic tokens. Why: the shared backdrop stays continuous while text and forms remain legible.
