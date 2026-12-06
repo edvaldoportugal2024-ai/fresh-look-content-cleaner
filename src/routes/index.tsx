@@ -180,7 +180,7 @@ function Index() {
               ))}
             </div>
             <div className="mt-10 flex flex-wrap gap-2">
-              <span className="mr-2 self-center text-sm font-medium">Trabalhamos com:</span>
+              <span className="mr-2 self-center text-sm font-medium">Ideal Para:</span>
               {audiences.map((a) => <span key={a} className="rounded-full border border-border bg-card px-4 py-1.5 text-sm">{a}</span>)}
             </div>
           </div>
