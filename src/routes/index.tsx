@@ -158,9 +158,9 @@ function Index() {
           </div>
           <div className="relative">
             <img src={hero.url} alt="Estúdio de fotografia e edição" fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-glow" />
-            <div className="absolute -bottom-6 -left-4 rounded-2xl border border-border bg-card p-4 shadow-lg md:-left-8">
-              <p className="font-display text-2xl font-bold">Fotógrafo/ Laboratorista/ Design</p>
-              <p className="text-sm text-muted-foreground">Atendo no Algarve e online em todo Portugal</p>
+            <div className="absolute -bottom-5 -left-3 rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-lg md:-left-6">
+              <p className="font-display text-sm font-semibold leading-tight">Fotógrafo/ Laboratorista/ Design</p>
+              <p className="mt-0.5 text-xs leading-tight text-muted-foreground">Atendo no Algarve e online em todo Portugal</p>
             </div>
           </div>
         </section>
