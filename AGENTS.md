@@ -31,3 +31,4 @@ use the editor.
 
 - Landing page is a single route (src/routes/index.tsx); contact form opens WhatsApp, no stored data. Why: owner wanted simple lead flow without backend.
 - Keep the decorative page backdrop in a fixed, noninteractive layer and theme all surfaces through global semantic tokens. Why: the shared backdrop stays continuous while text and forms remain legible.
+- Serve site imagery from public/images with absolute /images/... paths, including the logo and favicon; never use /__l5e/assets-v1/ in active code. Why: external Cloudflare Pages deployments must not depend on Lovable's internal asset routes.

@@ -4,18 +4,18 @@ import {
   Camera, History, Globe, Clapperboard, Sparkles, Megaphone, Check, MessageCircle,
   Mail, MapPin, Star, ArrowRight, Menu, X,
 } from "lucide-react";
-import logo from "@/assets/logo-novaimagem-3d.png.asset.json";
-import hero from "@/assets/hero.jpg.asset.json";
-import food from "@/assets/food.jpg.asset.json";
-import cafe from "@/assets/cafe.jpg.asset.json";
-import barber from "@/assets/barber.jpg.asset.json";
-import backdrop from "@/assets/fundo-tecnologico-laranja.png.asset.json";
-import servicoComida from "@/assets/servico-comida.jpg.asset.json";
-import servicoRestauro from "@/assets/servico-restauro.jpg.asset.json";
-import servicoSites from "@/assets/servico-sites.jpg.asset.json";
-import servicoVideo from "@/assets/servico-video.jpg.asset.json";
-import servicoIa from "@/assets/servico-ia.jpg.asset.json";
-import servicoDivulgacao from "@/assets/servico-divulgacao.jpg.asset.json";
+const logo = "/images/logo-novaimagem-3d.png";
+const hero = "/images/hero.jpg";
+const food = "/images/food.jpg";
+const cafe = "/images/cafe.jpg";
+const barber = "/images/barber.jpg";
+const backdrop = "/images/fundo-tecnologico-laranja.png";
+const servicoComida = "/images/servico-comida.jpg";
+const servicoRestauro = "/images/servico-restauro.jpg";
+const servicoSites = "/images/servico-sites.jpg";
+const servicoVideo = "/images/servico-video.jpg";
+const servicoIa = "/images/servico-ia.jpg";
+const servicoDivulgacao = "/images/servico-divulgacao.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,18 +38,18 @@ const wa = (text = "Olá! Gostaria de pedir um orçamento.") =>
   `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 
 const services = [
-  { icon: Camera, img: servicoComida.url, title: "Fotos de comida e bebidas", text: "Pratos, bolos e cafés com mais cor e brilho — prontos para o menu e para o Google." },
-  { icon: History, img: servicoRestauro.url, title: "Restauro de fotos antigas", text: "Fotos desbotadas, riscadas ou danificadas recuperam cor e nitidez, prontas a imprimir." },
-  { icon: Globe, img: servicoSites.url, title: "Sites novos ou reformulados", text: "Criamos do zero ou renovamos o teu site, feito para telemóvel e com contactos sempre visíveis." },
-  { icon: Clapperboard, img: servicoVideo.url, title: "Edição de vídeo", text: "Cortes, legendas, música e capa para vídeos curtos de redes sociais." },
-  { icon: Sparkles, img: servicoIa.url, title: "Atualização com IA", text: "Fotos melhoradas, novos fundos e variações criadas a partir das tuas imagens." },
-  { icon: Megaphone, img: servicoDivulgacao.url, title: "Divulgação online", text: "Publicações e anúncios simples para atrair clientes da tua zona." },
+  { icon: Camera, img: servicoComida, title: "Fotos de comida e bebidas", text: "Pratos, bolos e cafés com mais cor e brilho — prontos para o menu e para o Google." },
+  { icon: History, img: servicoRestauro, title: "Restauro de fotos antigas", text: "Fotos desbotadas, riscadas ou danificadas recuperam cor e nitidez, prontas a imprimir." },
+  { icon: Globe, img: servicoSites, title: "Sites novos ou reformulados", text: "Criamos do zero ou renovamos o teu site, feito para telemóvel e com contactos sempre visíveis." },
+  { icon: Clapperboard, img: servicoVideo, title: "Edição de vídeo", text: "Cortes, legendas, música e capa para vídeos curtos de redes sociais." },
+  { icon: Sparkles, img: servicoIa, title: "Atualização com IA", text: "Fotos melhoradas, novos fundos e variações criadas a partir das tuas imagens." },
+  { icon: Megaphone, img: servicoDivulgacao, title: "Divulgação online", text: "Publicações e anúncios simples para atrair clientes da tua zona." },
 ];
 
 const work = [
-  { img: cafe.url, tag: "Café", title: "Manhãs mais cheias", text: "Café e bolos com vontade de provar, menu digital e contacto num toque." },
-  { img: food.url, tag: "Restaurante", title: "Mesas a encher", text: "Pratos em destaque, menu sempre atualizado e reservas pelo WhatsApp." },
-  { img: barber.url, tag: "Barbearia / Salão", title: "Agenda organizada", text: "Trabalho em primeiro plano, preços claros e marcações diretas." },
+  { img: cafe, tag: "Café", title: "Manhãs mais cheias", text: "Café e bolos com vontade de provar, menu digital e contacto num toque." },
+  { img: food, tag: "Restaurante", title: "Mesas a encher", text: "Pratos em destaque, menu sempre atualizado e reservas pelo WhatsApp." },
+  { img: barber, tag: "Barbearia / Salão", title: "Agenda organizada", text: "Trabalho em primeiro plano, preços claros e marcações diretas." },
 ];
 
 const audiences = ["Cafés", "Restaurantes", "Barbearias e salões", "Pastelarias", "Lojas locais", "Famílias e memórias"];
@@ -97,9 +97,9 @@ function BeforeAfter() {
   const [v, setV] = useState(50);
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-glow select-none">
-      <img src={food.url} alt="Depois: prato com cor e brilho" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={food} alt="Depois: prato com cor e brilho" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - v}% 0 0)` }}>
-        <img src={food.url} alt="Antes: foto escura e sem cor" loading="lazy" className="h-full w-full object-cover" style={{ filter: "grayscale(0.7) brightness(0.6) contrast(0.85)" }} />
+        <img src={food} alt="Antes: foto escura e sem cor" loading="lazy" className="h-full w-full object-cover" style={{ filter: "grayscale(0.7) brightness(0.6) contrast(0.85)" }} />
       </div>
       <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-card" style={{ left: `${v}%` }} />
       <span className="absolute left-4 top-4 rounded-full bg-secondary/80 px-3 py-1 text-xs font-semibold text-secondary-foreground">Antes</span>
@@ -122,12 +122,12 @@ function Index() {
   return (
     <div className="site-shell min-h-screen font-sans text-foreground">
       <div className="site-backdrop" aria-hidden="true">
-        <img src={backdrop.url} alt="" />
+        <img src={backdrop} alt="" />
       </div>
       <header className="sticky top-0 z-40 border-b border-border/60 bg-navigation">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
           <a href="#topo" className="block overflow-hidden rounded-xl">
-            <img src={logo.url} alt="Novaimagem Studio" className="h-9 w-auto md:h-10" />
+            <img src={logo} alt="Novaimagem Studio" className="h-9 w-auto md:h-10" />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
             {nav.map(([l, h]) => <a key={h} href={h} className="text-muted-foreground hover:text-foreground">{l}</a>)}
@@ -163,7 +163,7 @@ function Index() {
             </div>
           </div>
           <div className="relative">
-            <img src={hero.url} alt="Estúdio de fotografia e edição" fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-glow" />
+            <img src={hero} alt="Estúdio de fotografia e edição" fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-glow" />
             <div className="absolute -bottom-5 -left-3 rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-lg md:-left-6">
               <p className="font-display text-sm font-semibold leading-tight">Fotógrafo/ Laboratorista/ Design</p>
               <p className="mt-0.5 text-xs leading-tight text-muted-foreground">Atendo no Algarve e online em todo Portugal</p>
@@ -357,7 +357,7 @@ function Index() {
       <footer className="border-t border-border bg-navigation py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm text-muted-foreground md:flex-row">
           <span className="block overflow-hidden rounded-xl">
-            <img src={logo.url} alt="Novaimagem Studio" loading="lazy" className="h-9 w-auto" />
+            <img src={logo} alt="Novaimagem Studio" loading="lazy" className="h-9 w-auto" />
           </span>
           <p>© 2026 Novaimagem Studio · Almancil, Algarve, Portugal</p>
         </div>
