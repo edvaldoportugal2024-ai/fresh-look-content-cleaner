@@ -10,6 +10,12 @@ import food from "@/assets/food.jpg.asset.json";
 import cafe from "@/assets/cafe.jpg.asset.json";
 import barber from "@/assets/barber.jpg.asset.json";
 import backdrop from "@/assets/fundo-tecnologico-laranja.png.asset.json";
+import servicoComida from "@/assets/servico-comida.jpg.asset.json";
+import servicoRestauro from "@/assets/servico-restauro.jpg.asset.json";
+import servicoSites from "@/assets/servico-sites.jpg.asset.json";
+import servicoVideo from "@/assets/servico-video.jpg.asset.json";
+import servicoIa from "@/assets/servico-ia.jpg.asset.json";
+import servicoDivulgacao from "@/assets/servico-divulgacao.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,12 +38,12 @@ const wa = (text = "Olá! Gostaria de pedir um orçamento.") =>
   `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 
 const services = [
-  { icon: Camera, title: "Fotos de comida e bebidas", text: "Pratos, bolos e cafés com mais cor e brilho — prontos para o menu e para o Google." },
-  { icon: History, title: "Restauro de fotos antigas", text: "Fotos desbotadas, riscadas ou danificadas recuperam cor e nitidez, prontas a imprimir." },
-  { icon: Globe, title: "Sites novos ou reformulados", text: "Criamos do zero ou renovamos o teu site, feito para telemóvel e com contactos sempre visíveis." },
-  { icon: Clapperboard, title: "Edição de vídeo", text: "Cortes, legendas, música e capa para vídeos curtos de redes sociais." },
-  { icon: Sparkles, title: "Atualização com IA", text: "Fotos melhoradas, novos fundos e variações criadas a partir das tuas imagens." },
-  { icon: Megaphone, title: "Divulgação online", text: "Publicações e anúncios simples para atrair clientes da tua zona." },
+  { icon: Camera, img: servicoComida.url, title: "Fotos de comida e bebidas", text: "Pratos, bolos e cafés com mais cor e brilho — prontos para o menu e para o Google." },
+  { icon: History, img: servicoRestauro.url, title: "Restauro de fotos antigas", text: "Fotos desbotadas, riscadas ou danificadas recuperam cor e nitidez, prontas a imprimir." },
+  { icon: Globe, img: servicoSites.url, title: "Sites novos ou reformulados", text: "Criamos do zero ou renovamos o teu site, feito para telemóvel e com contactos sempre visíveis." },
+  { icon: Clapperboard, img: servicoVideo.url, title: "Edição de vídeo", text: "Cortes, legendas, música e capa para vídeos curtos de redes sociais." },
+  { icon: Sparkles, img: servicoIa.url, title: "Atualização com IA", text: "Fotos melhoradas, novos fundos e variações criadas a partir das tuas imagens." },
+  { icon: Megaphone, img: servicoDivulgacao.url, title: "Divulgação online", text: "Publicações e anúncios simples para atrair clientes da tua zona." },
 ];
 
 const work = [
@@ -171,11 +177,16 @@ function Index() {
             <Eyebrow>O que fazemos</Eyebrow>
             <H2>Tudo o que o teu negócio precisa para ser encontrado.</H2>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(({ icon: Icon, title, text }) => (
-                <div key={title} className="group rounded-3xl border border-border bg-card p-7 transition hover:-translate-y-1 hover:shadow-glow">
-                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-primary-foreground"><Icon className="h-6 w-6" /></div>
-                  <h3 className="font-display text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              {services.map(({ icon: Icon, title, text, img }) => (
+                <div key={title} className="group overflow-hidden rounded-3xl border border-border bg-card transition hover:-translate-y-1 hover:shadow-glow">
+                  <div className="relative">
+                    <img src={img} alt={title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                    <div className="absolute -bottom-5 left-6 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand text-primary-foreground ring-4 ring-card"><Icon className="h-5 w-5" /></div>
+                  </div>
+                  <div className="p-6 pt-8">
+                    <h3 className="font-display text-lg font-semibold">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </div>
                 </div>
               ))}
             </div>
