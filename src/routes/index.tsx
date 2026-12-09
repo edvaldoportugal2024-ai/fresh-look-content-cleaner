@@ -202,7 +202,7 @@ function Index() {
           <BeforeAfter />
           <div>
             <Eyebrow>Antes / Depois</Eyebrow>
-            <H2>A diferença não é só estética. É negócio.</H2>
+            <h2 className="font-display text-3xl font-bold tracking-wide md:text-5xl">A diferença não é só estética. É negócio.</h2>
             <p className="mt-5 text-muted-foreground">Arrasta a imagem e vê o que muda quando a tua foto trabalha a teu favor.</p>
             <ul className="mt-6 space-y-3">
               {["Mais cor, brilho e nitidez", "Pronta para menu, Google e redes sociais", "Aspeto apetitoso e real"].map((i) => (
